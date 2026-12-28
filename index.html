@@ -39,7 +39,6 @@
       );
     }
 
-    /* Subtle rotating radar sweep in background */
     .radar-sweep {
       position: fixed; left: 50%; top: 56%;
       width: 560px; height: 560px;
@@ -521,7 +520,7 @@
       <div class="prompt-meta pixel" id="promptMeta">PROMPT 1 OF 7</div>
       <div class="prompt-q" id="promptText"></div>
       <form class="prompt-form" id="answerForm">
-        <input class="prompt-input" id="answerInput" type="text" autocomplete="off" placeholder="Type an aviation answer..." required />
+        <input class="prompt-input" id="answerInput" type="text" autocomplete="off" placeholder="Type an exact or close aviation answer..." required />
         <button class="btn-submit" type="submit">CLIMB</button>
       </form>
       <div class="error-msg" id="errorMsg"></div>
@@ -575,92 +574,117 @@
   </div>
 
   <script>
+    const IATA_CODES = {
+      ultraCommon: ["jfk", "lax", "lhr", "cdg", "fra", "atl", "dxb", "hnd"],
+      common: ["dub", "ams", "ord", "sin", "mad", "bcn", "sfo", "ist", "yyz", "syd"],
+      rare: ["kef", "hel", "osl", "cph", "zrh", "muc", "vie", "lis", "fco", "nrt", "icn", "kul", "doh", "auh", "del", "bom", "gru", "mex", "sea", "bos", "mia", "den"]
+    };
+
+    const ICAO_CODES = {
+      ultraCommon: ["kjfk", "klax", "egll", "lfpg", "eddf", "eidw", "eham"],
+      common: ["egcc", "eidk", "kord", "ksfo", "rjtt", "wsss", "lszh", "loww", "ekch", "engm"],
+      rare: ["bikf", "efhk", "essa", "lemd", "lebl", "limc", "lirf", "lsgg", "egph", "eick", "einw", "ksea", "kbos", "kmia", "kden", "kdfw", "rjaa", "rksi", "omdb", "othh", "ymss", "nzaa"]
+    };
+
     const PROMPT_POOL = [
       {
+        kind: "manufacturer",
         q: "Name a commercial aircraft manufacturer",
         ultraCommon: ["boeing", "airbus"],
         common: ["embraer", "bombardier", "atr", "comac", "cessna", "piper"],
-        rare: ["de havilland", "fokker", "saab", "ilyushin", "tupolev", "antonov", "dornier", "cirrus", "pilatus", "lockheed martin", "gulfstream", "beechafter", "beechcraft", "avro", "sukhoi"]
+        rare: ["de havilland", "fokker", "saab", "ilyushin", "tupolev", "antonov", "dornier", "cirrus", "pilatus", "lockheed martin", "gulfstream", "beechcraft", "avro", "sukhoi"]
       },
       {
+        kind: "iata",
         q: "Name a busy international airport IATA code",
-        ultraCommon: ["jfk", "lax", "lhr", "cdg", "fra", "atl", "dxb", "hnd"],
-        common: ["dub", "ams", "ord", "sin", "mad", "bcn", "sfo", "ist", "yyz", "syd"],
-        rare: ["kef", "hel", "osl", "cph", "zrh", "muc", "vie", "lis", "fco", "nrt", "icn", "kul", "doh", "auh", "del", "bom", "gru", "mex", "sea", "bos", "mia", "den"]
+        ...IATA_CODES
       },
       {
+        kind: "airline",
         q: "Name a major passenger airline",
         ultraCommon: ["delta", "united", "american", "ryanair", "lufthansa", "emirates", "british airways"],
         common: ["aer lingus", "klm", "air france", "qatar airways", "ana", "jal", "singapore airlines", "turkish airlines", "iberia", "finnair"],
         rare: ["etihad", "cathay pacific", "qantas", "air new zealand", "icelandair", "sas", "swiss", "austrian", "tap air portugal", "lot", "norwegian", "jetblue", "alaska airlines", "southwest", "virgin atlantic", "eva air", "china airlines", "korean air", "ethiopian airlines", "latam"]
       },
       {
+        kind: "airliner",
         q: "Name a passenger airliner model",
         ultraCommon: ["737", "a320", "747", "777", "a380", "a321"],
         common: ["787", "a350", "a220", "767", "757", "e190", "concorde", "crj900"],
         rare: ["a330", "a340", "a318", "a319", "717", "727", "737 max", "747-8", "777x", "787-9", "787-10", "a350-900", "a350-1000", "atr 72", "atr 42", "e175", "md-80", "md-11", "dc-10", "tu-154", "il-96", "superjet 100"]
       },
       {
+        kind: "instrument",
         q: "Name a cockpit flight instrument or control",
         ultraCommon: ["altimeter", "compass", "airspeed", "yoke", "throttle", "rudder"],
         common: ["attitude indicator", "artificial horizon", "hsi", "vor", "transponder", "flaps", "autopilot", "variometer"],
-        rare: ["anemometer", "turn coordinator", "slip indicator", "flight director", "fmc", "cdu", "speedbrake", "spoilers", "trim wheel", "landing gear lever", "adf", "ils", "tcass", "tcas", "gpws", "efis", "pfd", "nd", "machmeter"]
+        rare: ["anemometer", "turn coordinator", "slip indicator", "flight director", "fmc", "cdu", "speedbrake", "spoilers", "trim wheel", "landing gear lever", "adf", "ils", "tcas", "gpws", "efis", "pfd", "nd", "machmeter"]
       },
       {
+        kind: "hub_city",
         q: "Name an airport hub city in Europe",
         ultraCommon: ["london", "paris", "frankfurt", "amsterdam", "madrid", "dublin"],
         common: ["munich", "zurich", "vienna", "copenhagen", "oslo", "stockholm", "helsinki", "lisbon", "rome", "barcelona", "warsaw"],
         rare: ["brussels", "milan", "athens", "prague", "budapest", "bucharest", "reykjavik", "bergen", "gothenburg", "porto", "geneva", "dusseldorf", "hamburg", "birmingham", "manchester", "edinburgh", "shannon", "cork"]
       },
       {
+        kind: "military",
         q: "Name a famous military aircraft",
         ultraCommon: ["f-16", "f-22", "f-35", "spitfire", "b-52"],
         common: ["sr-71", "b-2", "a-10", "p-51 mustang", "eurofighter typhoon", "rafale", "c-130 hercules"],
         rare: ["f-14 tomcat", "f-15 eagle", "f/a-18 hornet", "f-4 phantom", "f-117 nighthawk", "b-1 lancer", "b-21 raider", "u-2 dragon lady", "c-17 globemaster", "c-5 galaxy", "kc-135", "mig-29", "su-27", "gripen", "harrier", "tornado", "lancaster", "hurricane", "messerschmitt bf 109", "a6m zero"]
       },
       {
+        kind: "icao",
         q: "Name a 4-letter ICAO airport code",
-        ultraCommon: ["kjfk", "k LAX".replace(" ",""), "egll", "lfpg", "eddf", "eidw", "eham"],
-        common: ["egcc", "eidk", "kord", "ksfo", "rjtt", "wsss", "lszh", "loww", "ekch", "engm"],
-        rare: ["bikf", "efhk", "essa", "lemd", "lebl", "limc", "lirf", "lsgg", "egph", "eick", "ein n".replace(" ",""), "ksea", "kbos", "kmia", "kden", "kdfw", "rjAA".toLowerCase(), "rkSI".toLowerCase(), "omdb", "ot hh".replace(" ",""), "ymss", "nzAA".toLowerCase()]
+        ...ICAO_CODES
       },
       {
+        kind: "widebody",
         q: "Name a widebody twin-aisle airliner",
         ultraCommon: ["747", "777", "a380", "787", "a330"],
         common: ["a350", "767", "a340", "md-11", "777x", "il-96"],
         rare: ["787-8", "787-9", "787-10", "a350-900", "a350-1000", "a330neo", "a330-200", "a330-300", "a340-300", "a340-600", "777-300er", "777-200lr", "dc-10", "l-1011 tristar", "a300", "a310"]
       },
       {
+        kind: "engine",
         q: "Name an aircraft engine maker",
         ultraCommon: ["rolls-royce", "general electric", "pratt & whitney"],
         common: ["cfm international", "safran", "iae", "lycoming", "continental", "honeywell"],
         rare: ["turbo-union", "eurojet", "engine alliance", "williams international", "allison", "turbomeca", "klimov", "ivchenko-progress", "soloviev", "kuznetsov", "bristol siddeley", "napier"]
       },
       {
+        kind: "runway_airport",
         q: "Name an airport famous for short or dramatic runways",
         ultraCommon: ["st maarten", "sxm", "ibiza", "honolulu"],
         common: ["saba", "st barths", "sbh", "barra", "madeira", "lukla"],
         rare: ["courchevel", "gibraltar", "funchal", "paros", "skiathos", "santorini", "mykonos", "tivat", "innsbruck", "queenstown", "kangerlussuaq", "nuuk", "longyearbyen", "mcmurdo"]
       },
       {
+        kind: "supersonic",
         q: "Name a supersonic or high-speed aircraft",
         ultraCommon: ["concorde", "sr-71", "f-22"],
         common: ["tu-144", "x-15", "b-1 lancer", "mig-25", "xb-70 valkyrie"],
         rare: ["f-104 starfighter", "mig-31", "tu-22m", "x-43", "x-51", "bell x-1", "yf-12", "t-38 talon", "f-106 delta dart", "mirage iv", "english electric lightning"]
       },
       {
+        kind: "phase",
         q: "Name a phase of flight from pushback to parking",
         ultraCommon: ["takeoff", "landing", "climb", "cruise", "descent", "taxi"],
         common: ["pushback", "approach", "final approach", "holding", "go-around", "flare", "rollout"],
         rare: ["rotation", "liftoff", "initial climb", "top of climb", "top of descent", "base leg", "downwind leg", "crosswind leg", "touchdown", "reverse thrust", "engine startup", "taxi-in"]
       },
       {
+        kind: "helicopter",
         q: "Name a helicopter model or rotorcraft maker",
         ultraCommon: ["bell", "apache", "black hawk", "chinook", "robinson"],
         common: ["sikorsky", "leonardo", "airbus helicopters", "uh-60", "ch-47", "r22", "r44"],
         rare: ["bell 206", "bell 407", "bell 505", "ah-64 apache", "uh-1 huey", "mh-60 seahawk", "ch-53 sea stallion", "aw139", "aw109", "h145", "h125", "eurocopter ec135", "mi-8", "mi-24", "nh90", "lynx", "gazelle"]
       }
     ];
+
+    const ALL_IATA = new Set([...IATA_CODES.ultraCommon, ...IATA_CODES.common, ...IATA_CODES.rare]);
+    const ALL_ICAO = new Set([...ICAO_CODES.ultraCommon, ...ICAO_CODES.common, ...ICAO_CODES.rare]);
 
     const TIERS = [
       { min: 0, max: 200, name: "Taxi", desc: "Staying close to the runway. High-probability picks." },
@@ -711,7 +735,7 @@
     let inReveal = false;
 
     function norm(s) {
-      return s.trim().toLowerCase().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, " ");
+      return s.trim().toLowerCase().replace(/[^a-z0-9\s/-]/g, "").replace(/\s+/g, " ");
     }
 
     function levenshtein(a, b) {
@@ -730,7 +754,26 @@
 
     function matchAndAutocorrect(promptObj, rawInput) {
       const clean = norm(rawInput);
-      if (!clean) return { valid: false, reason: "Enter an aviation answer first." };
+      if (!clean) return { valid: false, reason: "Enter an answer for this prompt first." };
+
+      // Block explicit wrong code formats for IATA vs ICAO questions
+      if (promptObj.kind === "iata") {
+        if (ALL_ICAO.has(clean) || (clean.length === 4 && /^[a-z]{4}$/.test(clean) && !ALL_IATA.has(clean))) {
+          return { valid: false, reason: `"${rawInput.trim().toUpperCase()}" is a 4-letter ICAO code, not a 3-letter IATA code.` };
+        }
+        if (clean.length !== 3) {
+          return { valid: false, reason: "Enter a 3-letter IATA airport code (like JFK, LHR, or DUB)." };
+        }
+      }
+
+      if (promptObj.kind === "icao") {
+        if (ALL_IATA.has(clean) || (clean.length === 3 && /^[a-z]{3}$/.test(clean) && !ALL_ICAO.has(clean))) {
+          return { valid: false, reason: `"${rawInput.trim().toUpperCase()}" is a 3-letter IATA code, not a 4-letter ICAO code.` };
+        }
+        if (clean.length !== 4) {
+          return { valid: false, reason: "Enter a 4-letter ICAO airport code (like KJFK, EGLL, or EIDW)." };
+        }
+      }
 
       const tiers = [
         { list: promptObj.ultraCommon, pool: "ultraCommon" },
@@ -738,22 +781,24 @@
         { list: promptObj.rare, pool: "rare" }
       ];
 
-      // 1. Exact match
+      // 1. Exact match in this prompt's accepted list only
       for (const t of tiers) {
         if (t.list.includes(clean)) {
           return { valid: true, matched: clean, autocorrected: false, pool: t.pool };
         }
       }
 
-      // 2. Fuzzy / typo autocorrect against valid answers in this prompt
+      // 2. Strict typo autocorrect only within this prompt's accepted list
       let best = null;
       for (const t of tiers) {
         for (const cand of t.list) {
+          // Never autocorrect across different lengths for short codes
+          if ((promptObj.kind === "iata" || promptObj.kind === "icao") && clean.length !== cand.length) continue;
           const dist = levenshtein(clean, cand);
           const maxLen = Math.max(clean.length, cand.length);
-          const maxAllowedDist = maxLen <= 4 ? 1 : maxLen <= 8 ? 2 : 3;
+          const maxAllowedDist = clean.length <= 3 ? 1 : maxLen <= 7 ? 2 : 3;
           const startsSame = clean[0] && cand[0] && clean[0] === cand[0];
-          if (dist <= maxAllowedDist && (maxLen <= 3 || startsSame)) {
+          if (dist > 0 && dist <= maxAllowedDist && (clean.length <= 3 || startsSame)) {
             if (!best || dist < best.dist) {
               best = { cand, dist, pool: t.pool };
             }
@@ -773,7 +818,7 @@
 
       return {
         valid: false,
-        reason: `"${rawInput.trim()}" doesn't match this prompt — try a real aviation answer.`
+        reason: `"${rawInput.trim()}" is not a valid answer for: ${promptObj.q}`
       };
     }
 
