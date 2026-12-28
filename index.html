@@ -39,6 +39,23 @@
       );
     }
 
+    /* Subtle rotating radar sweep in background */
+    .radar-sweep {
+      position: fixed; left: 50%; top: 56%;
+      width: 560px; height: 560px;
+      margin-left: -280px; margin-top: -280px;
+      border-radius: 50%;
+      border: 1px solid rgba(92, 225, 230, 0.08);
+      background: conic-gradient(from 0deg, rgba(92, 225, 230, 0.11) 0deg, rgba(92, 225, 230, 0) 65deg);
+      animation: radarSpin 14s linear infinite;
+      pointer-events: none; z-index: 3;
+      opacity: 0.55;
+    }
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
     #world {
       position: fixed; inset: 0;
       background: linear-gradient(180deg,
@@ -76,6 +93,11 @@
       width: 105px; height: 105px; border-radius: 50%;
       background: radial-gradient(circle, #fff0a8 0%, #ffd257 58%, transparent 72%);
       transition: opacity 0.6s ease;
+      animation: sunPulse 5s ease-in-out infinite;
+    }
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
     }
     .cloud {
       position: absolute; height: 22px; width: 120px;
@@ -113,6 +135,11 @@
       position: fixed; left: 20%; top: 56%;
       transform: translateY(-92%);
       z-index: 4;
+      animation: idleBob 3.2s ease-in-out infinite;
+    }
+    @keyframes idleBob {
+      0%, 100% { transform: translateY(-92%); }
+      50% { transform: translateY(-96%); }
     }
 
     .ruler {
@@ -129,6 +156,14 @@
       filter: drop-shadow(0 0 18px rgba(92, 225, 230, 0.55));
       z-index: 9; pointer-events: none;
       will-change: transform;
+    }
+    .thruster-flame {
+      transform-origin: 18px 29px;
+      animation: thrustFlicker 0.14s infinite alternate;
+    }
+    @keyframes thrustFlicker {
+      from { transform: scaleX(0.85); opacity: 0.7; }
+      to { transform: scaleX(1.25); opacity: 1; }
     }
 
     .band-layer {
@@ -150,11 +185,11 @@
       padding: 11px 24px;
       text-align: center;
       z-index: 14; pointer-events: none;
-      max-width: min(440px, 84vw);
+      max-width: min(460px, 86vw);
       will-change: transform, box-shadow;
     }
     .answer-banner.docked {
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 92, 138, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 30px rgba(255, 92, 138, 0.5);
       border-color: var(--pink);
     }
     .answer-banner .ans-word {
@@ -166,6 +201,9 @@
     }
     .answer-banner .ans-meta {
       font-size: 13px; color: var(--cyan); letter-spacing: 0.12em; margin-top: 2px;
+    }
+    .answer-banner .ans-autocorrect {
+      font-size: 15px; color: var(--gold); margin-top: 2px;
     }
 
     .screen {
@@ -187,8 +225,9 @@
       padding: 7px 12px;
       font-size: 12px;
       letter-spacing: 0.08em;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
-    .btn-mini:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-mini:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-1px); }
 
     .logo {
       font-size: clamp(38px, 7vw, 76px);
@@ -197,6 +236,11 @@
       text-shadow: 4px 4px 0 var(--pink), -2px -2px 0 var(--cyan);
       margin-top: -12vh;
       text-align: center;
+      animation: floatLogo 3.6s ease-in-out infinite;
+    }
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
     .subtitle {
       font-size: clamp(18px, 2.4vw, 26px);
@@ -227,11 +271,14 @@
       font-size: 18px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      transition: transform 0.15s ease, background 0.2s ease;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn-krill:hover { background: #0f243d; transform: translateY(-2px); }
+    .btn-krill:hover {
+      background: #0f243d;
+      transform: translateY(-2px);
+      box-shadow: 0 0 26px rgba(92, 225, 230, 0.55), inset 0 0 14px rgba(92, 225, 230, 0.2);
+    }
 
-    /* About Modal */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 40;
       background: rgba(2, 6, 12, 0.78);
@@ -245,6 +292,11 @@
       border: 2px solid var(--cyan);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
       padding: 24px;
+      animation: cardPop 0.25s ease-out;
+    }
+    @keyframes cardPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
     .about-title { font-size: 22px; color: var(--cyan); margin-bottom: 10px; }
     .about-by { font-size: 26px; color: #fff; margin-bottom: 14px; }
@@ -272,12 +324,14 @@
       padding: 8px 16px; min-width: 115px;
       text-align: center;
       box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
+    .hud-box.pulse { transform: scale(1.07); border-color: var(--cyan); }
     .hud-label { font-size: 13px; color: var(--muted); letter-spacing: 0.12em; }
     .hud-val { font-size: 28px; color: var(--cyan); line-height: 1.05; }
     .hud-val.score { color: var(--pink); }
     .pips { display: flex; gap: 5px; justify-content: center; margin-bottom: 4px; }
-    .pip { width: 12px; height: 12px; background: #162940; border: 1px solid #35587c; }
+    .pip { width: 12px; height: 12px; background: #162940; border: 1px solid #35587c; transition: background 0.25s ease; }
     .pip.done { background: var(--cyan); border-color: var(--cyan); }
     .pip.active { background: var(--pink); border-color: #fff; }
 
@@ -288,6 +342,24 @@
       padding: 26px 28px;
       width: min(620px, 92vw);
       text-align: center;
+      animation: cardPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .prompt-card.shake {
+      border-color: var(--pink);
+      animation: shakeErr 0.36s ease;
+    }
+    @keyframes shakeErr {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+    .error-msg {
+      margin-top: 10px;
+      font-size: 19px;
+      color: var(--pink);
+      min-height: 22px;
     }
     .prompt-meta { font-size: 14px; color: var(--muted); letter-spacing: 0.14em; margin-bottom: 12px; }
     .prompt-q {
@@ -306,6 +378,7 @@
       font-family: 'VT323', monospace;
       font-size: 26px;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .prompt-input:focus { border-color: var(--cyan); box-shadow: 0 0 12px rgba(92,225,230,0.3); }
     .btn-submit {
@@ -317,13 +390,18 @@
       font-family: 'Silkscreen', monospace;
       font-size: 15px;
       letter-spacing: 0.08em;
+      transition: background 0.18s ease, transform 0.12s ease;
     }
+    .btn-submit:hover { background: #89eef2; transform: translateY(-1px); }
     .timer-bar-wrap { margin-top: 14px; height: 6px; background: #13253a; overflow: hidden; }
     .timer-bar { height: 100%; width: 100%; background: var(--cyan); transition: width 1s linear, background 0.3s ease; }
 
     .reveal-footer {
       position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
-      z-index: 26; width: min(320px, 86vw);
+      z-index: 26; width: min(360px, 88vw); text-align: center;
+    }
+    .enter-hint {
+      margin-top: 6px; font-size: 16px; color: var(--muted); letter-spacing: 0.08em;
     }
 
     .summary-wrap {
@@ -334,6 +412,7 @@
       text-align: center;
       background: rgba(5, 11, 20, 0.84);
       border: 1px solid #1e3550;
+      animation: cardPop 0.32s ease-out;
     }
     .sum-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .sum-logo { font-size: 22px; color: #fff; text-shadow: 2px 2px 0 var(--pink); }
@@ -360,6 +439,7 @@
     <div class="cloud c2"></div>
     <div class="cloud c3"></div>
   </div>
+  <div class="radar-sweep"></div>
   <div class="scanlines"></div>
 
   <div class="top-utility">
@@ -387,7 +467,8 @@
 
   <div id="craft" class="hidden">
     <svg width="96" height="54" viewBox="0 0 96 54" fill="none">
-      <line x1="2" y1="29" x2="18" y2="29" stroke="#5ce1e6" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <polygon class="thruster-flame" points="16,27 2,25 6,29 2,33 16,31" fill="#ff5c8a"/>
+      <line x1="6" y1="29" x2="18" y2="29" stroke="#5ce1e6" stroke-width="2" stroke-dasharray="3 3"/>
       <polygon points="16,26 6,12 16,12 28,26" fill="#ff5c8a"/>
       <polygon points="36,27 56,6 68,6 54,27" fill="#e8f5ff"/>
       <polygon points="40,31 58,48 68,48 54,31" fill="#9bc5e8"/>
@@ -408,10 +489,11 @@
   <div class="answer-banner hidden" id="answerBanner">
     <div class="ans-word pixel" id="bannerWord">ANSWER</div>
     <div class="ans-meta pixel" id="bannerMeta">+65 PTS · +6,500ft</div>
+    <div class="ans-autocorrect hidden" id="bannerAuto"></div>
   </div>
 
   <div class="hud hidden" id="hud">
-    <div class="hud-box">
+    <div class="hud-box" id="altBox">
       <div class="hud-label pixel">ALTITUDE</div>
       <div class="hud-val" id="hudAlt">0ft</div>
     </div>
@@ -419,7 +501,7 @@
       <div class="pips" id="pips"></div>
       <div class="hud-label pixel" style="text-align:center;" id="hudLeg">LEG 1 OF 7</div>
     </div>
-    <div class="hud-box">
+    <div class="hud-box" id="scoreBox">
       <div class="hud-label pixel">SCORE</div>
       <div class="hud-val score" id="hudScore">0</div>
     </div>
@@ -435,19 +517,21 @@
   </section>
 
   <section class="screen hidden" id="playScreen">
-    <div class="prompt-card">
+    <div class="prompt-card" id="promptCard">
       <div class="prompt-meta pixel" id="promptMeta">PROMPT 1 OF 7</div>
       <div class="prompt-q" id="promptText"></div>
       <form class="prompt-form" id="answerForm">
-        <input class="prompt-input" id="answerInput" type="text" autocomplete="off" placeholder="Type your answer..." required />
+        <input class="prompt-input" id="answerInput" type="text" autocomplete="off" placeholder="Type an aviation answer..." required />
         <button class="btn-submit" type="submit">CLIMB</button>
       </form>
+      <div class="error-msg" id="errorMsg"></div>
       <div class="timer-bar-wrap"><div class="timer-bar" id="timerBar"></div></div>
     </div>
   </section>
 
   <div class="reveal-footer hidden" id="revealFooter">
     <button class="btn-krill pixel" id="nextBtn">ASCEND ▲</button>
+    <div class="enter-hint">Press ENTER for next leg</div>
   </div>
 
   <section class="screen hidden" id="summaryScreen">
@@ -492,27 +576,97 @@
 
   <script>
     const PROMPT_POOL = [
-      { q: "Name a commercial aircraft manufacturer", ultraCommon: ["boeing", "airbus"], common: ["embraer", "bombardier", "atr", "comac", "cessna", "piper"] },
-      { q: "Name a busy international airport IATA code", ultraCommon: ["jfk", "lax", "lhr", "cdg", "fra", "atl", "dxb", "hnd"], common: ["dub", "ams", "ord", "sin", "mad", "bcn", "sfo", "ist", "yyz", "syd"] },
-      { q: "Name a major passenger airline", ultraCommon: ["delta", "united", "american", "ryanair", "lufthansa", "emirates", "british airways"], common: ["aer lingus", "klm", "air france", "qatar", "qatar airways", "ana", "jal", "singapore airlines", "turkish airlines", "iberia", "finnair"] },
-      { q: "Name a passenger airliner model", ultraCommon: ["737", "a320", "747", "777", "a380", "a321"], common: ["787", "a350", "a220", "767", "757", "e190", "concorde", "crj900"] },
-      { q: "Name a cockpit flight instrument or control", ultraCommon: ["altimeter", "compass", "airspeed", "yoke", "throttle", "rudder"], common: ["attitude indicator", "artificial horizon", "hsi", "vor", "transponder", "flaps", "autopilot", "vario", "variometer"] },
-      { q: "Name an airport hub city in Europe", ultraCommon: ["london", "paris", "frankfurt", "amsterdam", "madrid", "dublin"], common: ["munich", "zurich", "vienna", "copenhagen", "oslo", "stockholm", "helsinki", "lisbon", "rome", "barcelona", "warsaw"] },
-      { q: "Name a famous military aircraft", ultraCommon: ["f-16", "f16", "f-22", "f22", "f-35", "f35", "spitfire", "b-52", "b52"], common: ["sr-71", "sr71", "b-2", "b2", "a-10", "a10", "p-51", "mustang", "eurofighter", "typhoon", "rafale", "c-130", "c130"] },
-      { q: "Name a 4-letter ICAO airport code", ultraCommon: ["kjfk", "k LAX".replace(" ",""), "egll", "lfpg", "eddf", "eidw", "eham"], common: ["egcc", "eidk", "kord", "ksfo", "rjtt", "wsss", "lszh", "loww", "ekch", "engm"] },
-      { q: "Name a widebody twin-aisle airliner", ultraCommon: ["747", "777", "a380", "787", "a330"], common: ["a350", "767", "a340", "md-11", "md11", "777x", "il-96", "il96"] },
-      { q: "Name an aircraft engine maker", ultraCommon: ["rolls-royce", "rolls royce", "ge", "general electric", "pratt & whitney", "pratt and whitney"], common: ["cfm", "cfm international", "safran", "iaea", "iae", "lycoming", "continental", "honeywell"] },
-      { q: "Name an island airport famous for short runways", ultraCommon: ["sxm", "st maarten", "ibiza", "honolulu", "hnl"], common: ["saba", "st barths", "sbh", "barra", "brr", "madeira", "fnc", "lukla", "lua"] },
-      { q: "Name a supersonic or hypersonic aircraft", ultraCommon: ["concorde", "sr-71", "sr71", "f-22", "f22"], common: ["tu-144", "tu144", "x-15", "x15", "b-1", "b1", "mig-25", "mig25", "xb-70", "xb70"] },
-      { q: "Name a phase of flight from takeoff to landing", ultraCommon: ["takeoff", "landing", "climb", "cruise", "descent", "taxi"], common: ["pushback", "approach", "final", "holding", "go-around", "go around", "flare", "rollout"] },
-      { q: "Name a helicopter model or manufacturer", ultraCommon: ["bell", "apache", "black hawk", "blackhawk", "chinook", "robinson"], common: ["sikorsky", "agustawestland", "leonardo", "airbus helicopters", "uh-60", "ch-47", "r22", "r44"] }
+      {
+        q: "Name a commercial aircraft manufacturer",
+        ultraCommon: ["boeing", "airbus"],
+        common: ["embraer", "bombardier", "atr", "comac", "cessna", "piper"],
+        rare: ["de havilland", "fokker", "saab", "ilyushin", "tupolev", "antonov", "dornier", "cirrus", "pilatus", "lockheed martin", "gulfstream", "beechafter", "beechcraft", "avro", "sukhoi"]
+      },
+      {
+        q: "Name a busy international airport IATA code",
+        ultraCommon: ["jfk", "lax", "lhr", "cdg", "fra", "atl", "dxb", "hnd"],
+        common: ["dub", "ams", "ord", "sin", "mad", "bcn", "sfo", "ist", "yyz", "syd"],
+        rare: ["kef", "hel", "osl", "cph", "zrh", "muc", "vie", "lis", "fco", "nrt", "icn", "kul", "doh", "auh", "del", "bom", "gru", "mex", "sea", "bos", "mia", "den"]
+      },
+      {
+        q: "Name a major passenger airline",
+        ultraCommon: ["delta", "united", "american", "ryanair", "lufthansa", "emirates", "british airways"],
+        common: ["aer lingus", "klm", "air france", "qatar airways", "ana", "jal", "singapore airlines", "turkish airlines", "iberia", "finnair"],
+        rare: ["etihad", "cathay pacific", "qantas", "air new zealand", "icelandair", "sas", "swiss", "austrian", "tap air portugal", "lot", "norwegian", "jetblue", "alaska airlines", "southwest", "virgin atlantic", "eva air", "china airlines", "korean air", "ethiopian airlines", "latam"]
+      },
+      {
+        q: "Name a passenger airliner model",
+        ultraCommon: ["737", "a320", "747", "777", "a380", "a321"],
+        common: ["787", "a350", "a220", "767", "757", "e190", "concorde", "crj900"],
+        rare: ["a330", "a340", "a318", "a319", "717", "727", "737 max", "747-8", "777x", "787-9", "787-10", "a350-900", "a350-1000", "atr 72", "atr 42", "e175", "md-80", "md-11", "dc-10", "tu-154", "il-96", "superjet 100"]
+      },
+      {
+        q: "Name a cockpit flight instrument or control",
+        ultraCommon: ["altimeter", "compass", "airspeed", "yoke", "throttle", "rudder"],
+        common: ["attitude indicator", "artificial horizon", "hsi", "vor", "transponder", "flaps", "autopilot", "variometer"],
+        rare: ["anemometer", "turn coordinator", "slip indicator", "flight director", "fmc", "cdu", "speedbrake", "spoilers", "trim wheel", "landing gear lever", "adf", "ils", "tcass", "tcas", "gpws", "efis", "pfd", "nd", "machmeter"]
+      },
+      {
+        q: "Name an airport hub city in Europe",
+        ultraCommon: ["london", "paris", "frankfurt", "amsterdam", "madrid", "dublin"],
+        common: ["munich", "zurich", "vienna", "copenhagen", "oslo", "stockholm", "helsinki", "lisbon", "rome", "barcelona", "warsaw"],
+        rare: ["brussels", "milan", "athens", "prague", "budapest", "bucharest", "reykjavik", "bergen", "gothenburg", "porto", "geneva", "dusseldorf", "hamburg", "birmingham", "manchester", "edinburgh", "shannon", "cork"]
+      },
+      {
+        q: "Name a famous military aircraft",
+        ultraCommon: ["f-16", "f-22", "f-35", "spitfire", "b-52"],
+        common: ["sr-71", "b-2", "a-10", "p-51 mustang", "eurofighter typhoon", "rafale", "c-130 hercules"],
+        rare: ["f-14 tomcat", "f-15 eagle", "f/a-18 hornet", "f-4 phantom", "f-117 nighthawk", "b-1 lancer", "b-21 raider", "u-2 dragon lady", "c-17 globemaster", "c-5 galaxy", "kc-135", "mig-29", "su-27", "gripen", "harrier", "tornado", "lancaster", "hurricane", "messerschmitt bf 109", "a6m zero"]
+      },
+      {
+        q: "Name a 4-letter ICAO airport code",
+        ultraCommon: ["kjfk", "k LAX".replace(" ",""), "egll", "lfpg", "eddf", "eidw", "eham"],
+        common: ["egcc", "eidk", "kord", "ksfo", "rjtt", "wsss", "lszh", "loww", "ekch", "engm"],
+        rare: ["bikf", "efhk", "essa", "lemd", "lebl", "limc", "lirf", "lsgg", "egph", "eick", "ein n".replace(" ",""), "ksea", "kbos", "kmia", "kden", "kdfw", "rjAA".toLowerCase(), "rkSI".toLowerCase(), "omdb", "ot hh".replace(" ",""), "ymss", "nzAA".toLowerCase()]
+      },
+      {
+        q: "Name a widebody twin-aisle airliner",
+        ultraCommon: ["747", "777", "a380", "787", "a330"],
+        common: ["a350", "767", "a340", "md-11", "777x", "il-96"],
+        rare: ["787-8", "787-9", "787-10", "a350-900", "a350-1000", "a330neo", "a330-200", "a330-300", "a340-300", "a340-600", "777-300er", "777-200lr", "dc-10", "l-1011 tristar", "a300", "a310"]
+      },
+      {
+        q: "Name an aircraft engine maker",
+        ultraCommon: ["rolls-royce", "general electric", "pratt & whitney"],
+        common: ["cfm international", "safran", "iae", "lycoming", "continental", "honeywell"],
+        rare: ["turbo-union", "eurojet", "engine alliance", "williams international", "allison", "turbomeca", "klimov", "ivchenko-progress", "soloviev", "kuznetsov", "bristol siddeley", "napier"]
+      },
+      {
+        q: "Name an airport famous for short or dramatic runways",
+        ultraCommon: ["st maarten", "sxm", "ibiza", "honolulu"],
+        common: ["saba", "st barths", "sbh", "barra", "madeira", "lukla"],
+        rare: ["courchevel", "gibraltar", "funchal", "paros", "skiathos", "santorini", "mykonos", "tivat", "innsbruck", "queenstown", "kangerlussuaq", "nuuk", "longyearbyen", "mcmurdo"]
+      },
+      {
+        q: "Name a supersonic or high-speed aircraft",
+        ultraCommon: ["concorde", "sr-71", "f-22"],
+        common: ["tu-144", "x-15", "b-1 lancer", "mig-25", "xb-70 valkyrie"],
+        rare: ["f-104 starfighter", "mig-31", "tu-22m", "x-43", "x-51", "bell x-1", "yf-12", "t-38 talon", "f-106 delta dart", "mirage iv", "english electric lightning"]
+      },
+      {
+        q: "Name a phase of flight from pushback to parking",
+        ultraCommon: ["takeoff", "landing", "climb", "cruise", "descent", "taxi"],
+        common: ["pushback", "approach", "final approach", "holding", "go-around", "flare", "rollout"],
+        rare: ["rotation", "liftoff", "initial climb", "top of climb", "top of descent", "base leg", "downwind leg", "crosswind leg", "touchdown", "reverse thrust", "engine startup", "taxi-in"]
+      },
+      {
+        q: "Name a helicopter model or rotorcraft maker",
+        ultraCommon: ["bell", "apache", "black hawk", "chinook", "robinson"],
+        common: ["sikorsky", "leonardo", "airbus helicopters", "uh-60", "ch-47", "r22", "r44"],
+        rare: ["bell 206", "bell 407", "bell 505", "ah-64 apache", "uh-1 huey", "mh-60 seahawk", "ch-53 sea stallion", "aw139", "aw109", "h145", "h125", "eurocopter ec135", "mi-8", "mi-24", "nh90", "lynx", "gazelle"]
+      }
     ];
 
     const TIERS = [
-      { min: 0, max: 180, name: "Taxi", desc: "Staying close to the runway. High-probability picks." },
-      { min: 181, max: 340, name: "Cruiser", desc: "Steady climb with solid mid-pack selections." },
-      { min: 341, max: 500, name: "Jetstream", desc: "Uncommon picks catching strong upper winds." },
-      { min: 501, max: 999, name: "Stratosphere", desc: "Deep-cut aviation knowledge climbing to the top." }
+      { min: 0, max: 200, name: "Taxi", desc: "Staying close to the runway. High-probability picks." },
+      { min: 201, max: 380, name: "Cruiser", desc: "Steady climb with solid mid-pack selections." },
+      { min: 381, max: 540, name: "Jetstream", desc: "Uncommon picks catching strong upper winds." },
+      { min: 541, max: 999, name: "Stratosphere", desc: "Deep-cut aviation knowledge climbing to the top." }
     ];
 
     const $ = id => document.getElementById(id);
@@ -531,7 +685,6 @@
       };
     }
 
-    // Rotate 7 non-repeating prompts daily; consecutive days shift window by 7 so back-to-back days never reuse the same set
     function getDailyPrompts() {
       const dayIdx = getDayIndex();
       const pool = [...PROMPT_POOL];
@@ -555,6 +708,74 @@
 
     let idx = 0, score = 0, alt = 0, timeLeft = 25, timerId = null, history = [];
     let animFrameId = null;
+    let inReveal = false;
+
+    function norm(s) {
+      return s.trim().toLowerCase().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, " ");
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function matchAndAutocorrect(promptObj, rawInput) {
+      const clean = norm(rawInput);
+      if (!clean) return { valid: false, reason: "Enter an aviation answer first." };
+
+      const tiers = [
+        { list: promptObj.ultraCommon, pool: "ultraCommon" },
+        { list: promptObj.common, pool: "common" },
+        { list: promptObj.rare, pool: "rare" }
+      ];
+
+      // 1. Exact match
+      for (const t of tiers) {
+        if (t.list.includes(clean)) {
+          return { valid: true, matched: clean, autocorrected: false, pool: t.pool };
+        }
+      }
+
+      // 2. Fuzzy / typo autocorrect against valid answers in this prompt
+      let best = null;
+      for (const t of tiers) {
+        for (const cand of t.list) {
+          const dist = levenshtein(clean, cand);
+          const maxLen = Math.max(clean.length, cand.length);
+          const maxAllowedDist = maxLen <= 4 ? 1 : maxLen <= 8 ? 2 : 3;
+          const startsSame = clean[0] && cand[0] && clean[0] === cand[0];
+          if (dist <= maxAllowedDist && (maxLen <= 3 || startsSame)) {
+            if (!best || dist < best.dist) {
+              best = { cand, dist, pool: t.pool };
+            }
+          }
+        }
+      }
+
+      if (best) {
+        return {
+          valid: true,
+          matched: best.cand,
+          autocorrected: true,
+          original: rawInput.trim(),
+          pool: best.pool
+        };
+      }
+
+      return {
+        valid: false,
+        reason: `"${rawInput.trim()}" doesn't match this prompt — try a real aviation answer.`
+      };
+    }
 
     function hashString(str) {
       let h = 2166136261;
@@ -566,31 +787,41 @@
     }
 
     function scorePromptAnswer(promptObj, raw, timedOut) {
-      if (timedOut) return { pts: 0, ft: 0, tier: "STALL", screenY: 165, tilt: 9 };
-      const clean = raw.trim().toLowerCase().replace(/\s+/g, " ");
-      if (!clean) return { pts: 10, ft: 800, tier: "TAXI", screenY: 145, tilt: 4 };
+      if (timedOut) {
+        return { valid: true, displayWord: "TIME OUT", autocorrected: false, pts: 0, ft: 0, tier: "STALL", screenY: 165, tilt: 9 };
+      }
+      const check = matchAndAutocorrect(promptObj, raw);
+      if (!check.valid) return check;
 
-      const jitter = Math.round((hashString(clean + idx + daily.dayIdx) - 0.5) * 14);
+      const jitter = Math.round((hashString(check.matched + idx + daily.dayIdx) - 0.5) * 14);
       let basePts, tier, screenY, tilt;
 
-      if (promptObj.ultraCommon.includes(clean)) {
-        basePts = 18; tier = "TAXI"; screenY = 120; tilt = 2;
-      } else if (promptObj.common.includes(clean)) {
-        basePts = 46; tier = "CRUISER"; screenY = 40; tilt = -6;
-      } else if (clean.length <= 4) {
-        basePts = 62; tier = "JETSTREAM"; screenY = -30; tilt = -10;
-      } else if (clean.length <= 9) {
-        basePts = 78; tier = "JETSTREAM"; screenY = -95; tilt = -13;
+      if (check.pool === "ultraCommon") {
+        basePts = 18; tier = "TAXI"; screenY = 122; tilt = 2;
+      } else if (check.pool === "common") {
+        basePts = 48; tier = "CRUISER"; screenY = 38; tilt = -6;
       } else {
-        basePts = 94; tier = "STRATOSPHERE"; screenY = -155; tilt = -16;
+        basePts = check.matched.length <= 5 ? 74 : 92;
+        tier = check.matched.length <= 5 ? "JETSTREAM" : "STRATOSPHERE";
+        screenY = check.matched.length <= 5 ? -75 : -155;
+        tilt = check.matched.length <= 5 ? -12 : -16;
       }
 
-      const pts = Math.max(8, Math.min(100, basePts + jitter));
-      const ft = Math.max(500, pts * 105);
-      return { pts, ft, tier, screenY, tilt };
+      const pts = Math.max(10, Math.min(100, basePts + jitter));
+      const ft = pts * 110;
+      return {
+        valid: true,
+        displayWord: check.matched,
+        autocorrected: check.autocorrected,
+        original: check.original,
+        pts,
+        ft,
+        tier,
+        screenY,
+        tilt
+      };
     }
 
-    // Sleek spring-like trajectory animation for the banner and plane
     function glideToTarget(targetX, targetY, targetTilt) {
       cancelAnimationFrame(animFrameId);
       $("answerBanner").classList.remove("docked");
@@ -616,9 +847,8 @@
         curY += velY;
         curTilt += velTilt;
 
-        // Slight banking arc midway through the climb
         const progress = Math.min(1, Math.hypot(curX - startX, curY - startY) / Math.max(1, Math.hypot(targetX - startX, targetY - startY)));
-        const arcLift = Math.sin(progress * Math.PI) * -14;
+        const arcLift = Math.sin(progress * Math.PI) * -16;
 
         $("answerBanner").style.transform = `translate(-50%, -50%) translate(${curX.toFixed(1)}px, ${(curY + arcLift).toFixed(1)}px) rotate(${curTilt.toFixed(1)}deg)`;
         $("craft").style.transform = `translate(-50%, -50%) translate(${(curX - 115).toFixed(1)}px, ${(curY + arcLift - 10).toFixed(1)}px) rotate(${(curTilt - 2).toFixed(1)}deg)`;
@@ -636,6 +866,15 @@
       animFrameId = requestAnimationFrame(step);
     }
 
+    function pulseHud() {
+      $("altBox").classList.add("pulse");
+      $("scoreBox").classList.add("pulse");
+      setTimeout(() => {
+        $("altBox").classList.remove("pulse");
+        $("scoreBox").classList.remove("pulse");
+      }, 320);
+    }
+
     function updateHud() {
       $("hudAlt").textContent = `${alt.toLocaleString()}ft`;
       $("hudScore").textContent = score;
@@ -647,7 +886,7 @@
         d.className = "pip" + (i < idx ? " done" : i === idx ? " active" : "");
         pips.appendChild(d);
       }
-      $("world").classList.toggle("high-alt", alt >= 22000);
+      $("world").classList.toggle("high-alt", alt >= 24000);
     }
 
     function startTimer() {
@@ -660,18 +899,21 @@
         timeLeft--;
         bar.style.width = `${(timeLeft / 25) * 100}%`;
         if (timeLeft <= 6) bar.style.background = "var(--pink)";
-        if (timeLeft <= 0) submitAnswer("(No answer)", true);
+        if (timeLeft <= 0) submitAnswer("", true);
       }, 1000);
     }
 
     function showPrompt() {
       if (idx >= PROMPTS.length) return showSummary();
+      inReveal = false;
       cancelAnimationFrame(animFrameId);
       $("bandLayer").classList.add("hidden");
       $("answerBanner").classList.add("hidden");
       $("answerBanner").classList.remove("docked");
       $("revealFooter").classList.add("hidden");
       $("playScreen").classList.remove("hidden");
+      $("promptCard").classList.remove("shake");
+      $("errorMsg").textContent = "";
 
       $("craft").style.transform = "translate(-50%, -50%) translate(0px, 0px) rotate(-8deg)";
       $("promptMeta").textContent = `PROMPT ${idx + 1} OF ${PROMPTS.length}`;
@@ -683,17 +925,34 @@
     }
 
     function submitAnswer(val, timedOut = false) {
-      clearInterval(timerId);
       const res = scorePromptAnswer(PROMPTS[idx], val, timedOut);
+      if (!res.valid) {
+        $("errorMsg").textContent = res.reason;
+        $("promptCard").classList.remove("shake");
+        void $("promptCard").offsetWidth;
+        $("promptCard").classList.add("shake");
+        $("answerInput").select();
+        return;
+      }
+
+      clearInterval(timerId);
+      inReveal = true;
       score += res.pts;
       alt += res.ft;
-      history.push({ leg: idx + 1, ans: val, ...res });
+      history.push({ leg: idx + 1, ans: res.displayWord, ...res });
       updateHud();
+      pulseHud();
 
       $("playScreen").classList.add("hidden");
       $("bandLayer").classList.remove("hidden");
-      $("bannerWord").textContent = val;
+      $("bannerWord").textContent = res.displayWord;
       $("bannerMeta").textContent = `${res.tier} · +${res.pts} PTS · +${res.ft.toLocaleString()}ft`;
+      if (res.autocorrected) {
+        $("bannerAuto").textContent = `AUTOCORRECTED FROM "${res.original}"`;
+        $("bannerAuto").classList.remove("hidden");
+      } else {
+        $("bannerAuto").classList.add("hidden");
+      }
       $("answerBanner").classList.remove("hidden");
 
       glideToTarget(28, res.screenY, res.tilt);
@@ -702,7 +961,14 @@
       $("revealFooter").classList.remove("hidden");
     }
 
+    function advanceLeg() {
+      if (!inReveal) return;
+      idx++;
+      showPrompt();
+    }
+
     function showSummary() {
+      inReveal = false;
       cancelAnimationFrame(animFrameId);
       $("world").className = "summary-mode";
       $("hud").classList.add("hidden");
@@ -763,6 +1029,13 @@
       showPrompt();
     }
 
+    document.addEventListener("keydown", e => {
+      if (e.key === "Enter" && inReveal && $("aboutModal").classList.contains("hidden")) {
+        e.preventDefault();
+        advanceLeg();
+      }
+    });
+
     $("openAboutBtn").addEventListener("click", () => $("aboutModal").classList.remove("hidden"));
     $("closeAboutBtn").addEventListener("click", () => $("aboutModal").classList.add("hidden"));
     $("aboutModal").addEventListener("click", e => {
@@ -771,7 +1044,7 @@
 
     $("startBtn").addEventListener("click", startGame);
     $("replayBtn").addEventListener("click", startGame);
-    $("nextBtn").addEventListener("click", () => { idx++; showPrompt(); });
+    $("nextBtn").addEventListener("click", advanceLeg);
     $("answerForm").addEventListener("submit", e => {
       e.preventDefault();
       submitAnswer($("answerInput").value, false);
