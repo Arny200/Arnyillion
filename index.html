@@ -11,11 +11,11 @@
     :root {
       --cyan: #5ce1e6;
       --pink: #ff5c8a;
-      --ink: #07101c;
-      --panel: rgba(8, 17, 30, 0.88);
+      --gold: #ffd166;
+      --panel: rgba(7, 15, 28, 0.9);
       --border: #2c4a6b;
-      --text: #e6f4ff;
-      --muted: #7ea0c2;
+      --text: #e8f5ff;
+      --muted: #86a7c8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -27,75 +27,77 @@
     }
     .pixel { font-family: 'Silkscreen', monospace; }
 
-    /* CRT Scanlines */
     .scanlines {
       position: fixed; inset: 0; z-index: 50; pointer-events: none;
       background: repeating-linear-gradient(
         to bottom,
-        rgba(255,255,255,0.035) 0px,
-        rgba(255,255,255,0.035) 1px,
+        rgba(255,255,255,0.03) 0px,
+        rgba(255,255,255,0.03) 1px,
         transparent 1px,
         transparent 3px
       );
     }
 
-    /* Fullscreen World Backdrop */
     #world {
       position: fixed; inset: 0;
       background: linear-gradient(180deg,
-        #02040a 0%,
-        #061024 22%,
-        #0b2144 45%,
-        #19497a 66%,
-        #68a7d4 82%,
-        #b8dff2 100%
+        #050a14 0%,
+        #0a1b36 30%,
+        #13365e 58%,
+        #2d6fa3 80%,
+        #7ec0e6 100%
       );
-      transition: background 1s ease;
+      transition: background 0.9s ease;
     }
     #world.landing {
       background: linear-gradient(180deg,
-        #8ccae8 0%,
-        #b8dff2 38%,
-        #d6eef8 56%,
-        #1b3c5e 56%,
-        #0b1a2e 100%
+        #88c8ea 0%,
+        #bce0f2 42%,
+        #d8eff8 56%,
+        #183554 56%,
+        #091526 100%
+      );
+    }
+    #world.high-alt {
+      background: linear-gradient(180deg,
+        #02040a 0%,
+        #061024 32%,
+        #0b2144 65%,
+        #153963 100%
       );
     }
     #world.summary-mode {
-      background: radial-gradient(circle at 50% 25%, #0f253f 0%, #050b14 68%, #02050a 100%);
+      background: radial-gradient(circle at 50% 24%, #102742 0%, #050b14 68%, #02050a 100%);
     }
 
-    /* Pixel Clouds & Sun */
     .sun {
-      position: absolute; right: 9%; top: 5%;
-      width: 110px; height: 110px; border-radius: 50%;
-      background: radial-gradient(circle, #ffe98a 0%, #ffd257 60%, transparent 72%);
-      opacity: 0.9;
+      position: absolute; right: 8%; top: 5%;
+      width: 105px; height: 105px; border-radius: 50%;
+      background: radial-gradient(circle, #fff0a8 0%, #ffd257 58%, transparent 72%);
       transition: opacity 0.6s ease;
     }
     .cloud {
-      position: absolute; height: 26px; width: 130px;
-      background: rgba(255,255,255,0.8);
-      box-shadow: 24px -14px 0 0 rgba(255,255,255,0.8), 52px -22px 0 0 rgba(255,255,255,0.75), -20px 6px 0 0 rgba(255,255,255,0.65);
-      animation: drift 28s linear infinite;
+      position: absolute; height: 22px; width: 120px;
+      background: rgba(255,255,255,0.78);
+      box-shadow: 22px -12px 0 0 rgba(255,255,255,0.78), 48px -18px 0 0 rgba(255,255,255,0.7), -18px 5px 0 0 rgba(255,255,255,0.6);
+      animation: drift 30s linear infinite;
     }
-    .cloud.c1 { top: 14%; left: -10%; }
-    .cloud.c2 { top: 26%; left: 30%; animation-duration: 38s; opacity: 0.7; }
-    .cloud.c3 { top: 10%; left: 65%; animation-duration: 44s; opacity: 0.6; }
+    .cloud.c1 { top: 15%; left: 5%; }
+    .cloud.c2 { top: 28%; left: 42%; animation-duration: 40s; opacity: 0.65; }
+    .cloud.c3 { top: 11%; left: 72%; animation-duration: 48s; opacity: 0.55; }
     @keyframes drift {
       from { transform: translateX(-220px); }
       to { transform: translateX(calc(100vw + 240px)); }
     }
 
-    /* Stars for high altitude / summary */
     .stars {
       position: fixed; inset: 0; pointer-events: none; opacity: 0;
       transition: opacity 0.8s ease;
       background-image:
-        radial-gradient(2px 2px at 12% 18%, #fff, transparent),
-        radial-gradient(2px 2px at 28% 35%, #bfefff, transparent),
-        radial-gradient(1px 1px at 48% 12%, #fff, transparent),
-        radial-gradient(2px 2px at 66% 28%, #ffe9a8, transparent),
+        radial-gradient(2px 2px at 14% 18%, #fff, transparent),
+        radial-gradient(2px 2px at 29% 36%, #bfefff, transparent),
+        radial-gradient(1px 1px at 49% 12%, #fff, transparent),
+        radial-gradient(2px 2px at 67% 28%, #ffe9a8, transparent),
         radial-gradient(1px 1px at 84% 16%, #fff, transparent),
         radial-gradient(2px 2px at 74% 48%, #bfefff, transparent),
         radial-gradient(1px 1px at 22% 58%, #fff, transparent),
@@ -106,34 +108,64 @@
     #world.summary-mode .sun,
     #world.summary-mode .cloud { opacity: 0; }
 
-    /* Runway Silhouette on Landing */
     .horizon-plane {
-      position: fixed; left: 22%; top: 56%;
+      position: fixed; left: 20%; top: 56%;
       transform: translateY(-92%);
       z-index: 4;
-      transition: opacity 0.5s ease;
     }
 
-    /* Right-side Altitude Ruler */
     .ruler {
       position: fixed; right: 12px; top: 82px; bottom: 24px; width: 64px;
       border-right: 2px solid rgba(180,220,255,0.28);
       display: flex; flex-direction: column; justify-content: space-between;
       text-align: right; padding-right: 8px;
-      font-size: 16px; color: rgba(200,230,255,0.65);
+      font-size: 16px; color: rgba(200,230,255,0.68);
       z-index: 6; pointer-events: none;
     }
 
     /* Flying Aircraft Sprite */
     #craft {
-      position: fixed; left: 50%; top: 62%;
-      transform: translate(-50%, -50%) translateY(var(--y, 0px)) rotate(var(--tilt, -6deg));
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-      filter: drop-shadow(0 0 14px rgba(255, 92, 138, 0.65));
-      z-index: 8; pointer-events: none;
+      position: fixed; left: 50%; top: 56%;
+      transform: translate(-50%, -50%) translate(var(--x, 0px), var(--y, 0px)) rotate(var(--tilt, -8deg));
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      filter: drop-shadow(0 0 16px rgba(92, 225, 230, 0.45));
+      z-index: 9; pointer-events: none;
     }
 
-    /* Screens */
+    /* Tilted Answer Placard & Altitude Band (Krillion-style reveal) */
+    .band-layer {
+      position: fixed; inset: 0; z-index: 12; pointer-events: none;
+    }
+    .alt-band {
+      position: absolute; left: 10%; right: 12%;
+      border-top: 1px dashed rgba(200, 232, 255, 0.35);
+      display: flex; justify-content: flex-end; gap: 14px;
+      padding-top: 4px; font-size: 14px; letter-spacing: 0.1em;
+      color: rgba(215, 238, 255, 0.72);
+    }
+    .answer-banner {
+      position: fixed; left: 50%; top: 56%;
+      transform: translate(-50%, -50%) translate(var(--bx, 0px), var(--by, 0px)) rotate(var(--btilt, -11deg));
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      background: #071220;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 16px rgba(92, 225, 230, 0.25);
+      padding: 10px 22px;
+      text-align: center;
+      z-index: 14; pointer-events: none;
+      max-width: min(440px, 84vw);
+    }
+    .answer-banner .ans-word {
+      font-size: clamp(24px, 3.6vw, 34px);
+      color: #fff;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .answer-banner .ans-meta {
+      font-size: 13px; color: var(--cyan); letter-spacing: 0.12em; margin-top: 2px;
+    }
+
     .screen {
       position: fixed; inset: 0; z-index: 15;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -141,7 +173,6 @@
     }
     .hidden { display: none !important; }
 
-    /* LANDING */
     .logo {
       font-size: clamp(38px, 7vw, 76px);
       letter-spacing: 0.08em;
@@ -161,12 +192,10 @@
       margin-top: 10px;
       font-size: 22px;
       color: #102a45;
-      opacity: 0.9;
       text-align: center;
     }
     .landing-actions {
       position: fixed; bottom: 11%; left: 50%; transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: 14px;
       width: min(500px, 90vw);
     }
     .btn-krill {
@@ -176,16 +205,14 @@
       color: #fff;
       border: 2px solid var(--cyan);
       box-shadow: 0 0 18px rgba(92, 225, 230, 0.35), inset 0 0 12px rgba(92, 225, 230, 0.12);
-      padding: 18px 24px;
-      font-size: 20px;
+      padding: 16px 22px;
+      font-size: 19px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       transition: transform 0.15s ease, background 0.2s ease;
     }
     .btn-krill:hover { background: #0f243d; transform: translateY(-2px); }
-    .btn-krill:active { transform: translateY(1px); }
 
-    /* TOP HUD (Play mode) */
     .hud {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
       display: flex; align-items: center; gap: 22px; z-index: 25;
@@ -206,7 +233,6 @@
     .pip.done { background: var(--cyan); border-color: var(--cyan); }
     .pip.active { background: var(--pink); border-color: #fff; }
 
-    /* PROMPT CARD */
     .prompt-card {
       background: rgba(7, 15, 28, 0.92);
       border: 2px solid #2e4d70;
@@ -244,59 +270,31 @@
       font-size: 15px;
       letter-spacing: 0.08em;
     }
-    .btn-submit:hover { background: #89eef2; }
-    .timer-bar-wrap {
-      margin-top: 14px; height: 6px; background: #13253a; overflow: hidden;
-    }
-    .timer-bar {
-      height: 100%; width: 100%; background: var(--cyan);
-      transition: width 1s linear, background 0.3s ease;
+    .timer-bar-wrap { margin-top: 14px; height: 6px; background: #13253a; overflow: hidden; }
+    .timer-bar { height: 100%; width: 100%; background: var(--cyan); transition: width 1s linear, background 0.3s ease; }
+
+    /* Bottom-docked advance control during flight reveal */
+    .reveal-footer {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+      z-index: 26; width: min(320px, 86vw);
     }
 
-    /* REVEAL / ASCENT INTERSTITIAL */
-    .reveal-box {
-      text-align: center;
-      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(16px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .reveal-tier {
-      font-size: clamp(32px, 5vw, 48px);
-      letter-spacing: 0.14em;
-      color: var(--cyan);
-      text-shadow: 0 0 18px rgba(92,225,230,0.5);
-    }
-    .reveal-ans { font-size: 32px; color: #fff; margin: 10px 0; }
-    .reveal-pts { font-size: 24px; color: var(--pink); margin-bottom: 24px; }
-
-    /* SUMMARY SCREEN */
     .summary-wrap {
       width: min(680px, 94vw);
       max-height: 92vh;
       overflow-y: auto;
       padding: 18px 20px;
       text-align: center;
+      background: rgba(5, 11, 20, 0.78);
+      border: 1px solid #1e3550;
     }
-    .sum-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 10px;
-    }
+    .sum-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .sum-logo { font-size: 22px; color: #fff; text-shadow: 2px 2px 0 var(--pink); }
     .sum-score { font-size: clamp(54px, 9vw, 82px); line-height: 1; color: #fff; text-align: left; }
     .sum-alt { font-size: 24px; color: var(--cyan); margin-left: 10px; }
-    .chart-box { margin: 12px 0 18px; }
-    .tiers-table {
-      text-align: left; border-top: 1px solid #1e3550; margin-top: 14px;
-      font-size: 20px;
-    }
-    .tier-row {
-      display: flex; justify-content: space-between; gap: 14px;
-      padding: 8px 6px; border-bottom: 1px solid #13253a;
-      color: #8bb0d4;
-    }
-    .tier-row.active { color: #fff; background: rgba(92,225,230,0.1); }
+    .tiers-table { text-align: left; border-top: 1px solid #1e3550; margin-top: 14px; font-size: 20px; }
+    .tier-row { display: flex; justify-content: space-between; gap: 14px; padding: 8px 6px; border-bottom: 1px solid #13253a; color: #8bb0d4; }
+    .tier-row.active { color: #fff; background: rgba(92,225,230,0.12); }
     .tier-row span:first-child { color: var(--cyan); min-width: 90px; }
   </style>
 </head>
@@ -310,19 +308,18 @@
   </div>
   <div class="scanlines"></div>
 
-  <!-- Pixel Aircraft on Landing Horizon -->
   <div class="horizon-plane" id="horizonPlane">
-    <svg width="110" height="52" viewBox="0 0 110 52" fill="none">
-      <rect x="10" y="28" width="76" height="10" fill="#07101c"/>
-      <rect x="20" y="14" width="12" height="16" fill="#07101c"/>
-      <rect x="14" y="10" width="10" height="8" fill="#ff5c8a"/>
-      <rect x="44" y="34" width="24" height="6" fill="#07101c"/>
-      <rect x="82" y="30" width="16" height="6" fill="#07101c"/>
-      <rect x="74" y="24" width="10" height="4" fill="#5ce1e6"/>
+    <svg width="116" height="54" viewBox="0 0 116 54" fill="none">
+      <rect x="8" y="28" width="84" height="10" fill="#07101c"/>
+      <polygon points="92,28 108,33 92,38" fill="#07101c"/>
+      <polygon points="18,28 8,10 24,10 34,28" fill="#07101c"/>
+      <polygon points="12,10 6,4 20,4 24,10" fill="#ff5c8a"/>
+      <polygon points="44,34 66,34 54,44 38,44" fill="#07101c"/>
+      <rect x="76" y="30" width="8" height="4" fill="#5ce1e6"/>
+      <rect x="64" y="30" width="8" height="4" fill="#5ce1e6"/>
     </svg>
   </div>
 
-  <!-- Right-side Altitude Ruler -->
   <div class="ruler hidden" id="ruler">
     <span>FL450</span>
     <span>FL300</span>
@@ -330,12 +327,37 @@
     <span>0ft</span>
   </div>
 
-  <!-- Animated Climbing Plane -->
+  <!-- Detailed Twin-Wing Delta/Airliner Sprite -->
   <div id="craft" class="hidden">
-    <svg width="64" height="36" viewBox="0 0 64 36" fill="none">
-      <path d="M4 19L20 17L36 4H43L34 17H52L58 11H62L59 19L62 27H58L52 21H34L43 34H36L20 21L4 19Z" fill="#ff5c8a"/>
-      <rect x="38" y="17" width="10" height="4" fill="#fff"/>
+    <svg width="96" height="54" viewBox="0 0 96 54" fill="none">
+      <!-- Exhaust contrail -->
+      <line x1="2" y1="29" x2="18" y2="29" stroke="#5ce1e6" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <!-- Rear stabilizer -->
+      <polygon points="16,26 6,12 16,12 28,26" fill="#ff5c8a"/>
+      <!-- Main swept wing -->
+      <polygon points="36,27 56,6 68,6 54,27" fill="#e8f5ff"/>
+      <polygon points="40,31 58,48 68,48 54,31" fill="#9bc5e8"/>
+      <!-- Fuselage -->
+      <path d="M16 25 H74 L92 29 L74 33 H16 Z" fill="#ffffff"/>
+      <!-- Cockpit & accent stripe -->
+      <polygon points="73,26 83,28 73,28" fill="#08182b"/>
+      <rect x="24" y="29" width="48" height="2" fill="#ff5c8a"/>
+      <!-- Wingtip nav light -->
+      <circle cx="66" cy="7" r="2.5" fill="#5ce1e6"/>
     </svg>
+  </div>
+
+  <!-- Dashed Altitude Bands + Flying Answer Banner -->
+  <div class="band-layer hidden" id="bandLayer">
+    <div class="alt-band" style="top: 22%;"><span>STRATOSPHERE</span><span>95 PTS</span></div>
+    <div class="alt-band" style="top: 42%;"><span>JETSTREAM</span><span>70 PTS</span></div>
+    <div class="alt-band" style="top: 62%;"><span>CRUISER</span><span>40 PTS</span></div>
+    <div class="alt-band" style="top: 80%;"><span>TAXI / STALL</span><span>10 PTS</span></div>
+  </div>
+
+  <div class="answer-banner hidden" id="answerBanner">
+    <div class="ans-word pixel" id="bannerWord">ANSWER</div>
+    <div class="ans-meta pixel" id="bannerMeta">+65 PTS · +6,500ft</div>
   </div>
 
   <!-- Top HUD -->
@@ -354,7 +376,7 @@
     </div>
   </div>
 
-  <!-- SCREEN 1: LANDING -->
+  <!-- Landing -->
   <section class="screen" id="landingScreen">
     <div class="logo pixel">ARNYILLION</div>
     <div class="subtitle pixel">THE DAILY CLIMB</div>
@@ -364,7 +386,7 @@
     </div>
   </section>
 
-  <!-- SCREEN 2: PLAY -->
+  <!-- Play -->
   <section class="screen hidden" id="playScreen">
     <div class="prompt-card">
       <div class="prompt-meta pixel" id="promptMeta">PROMPT 1 OF 7</div>
@@ -377,17 +399,12 @@
     </div>
   </section>
 
-  <!-- SCREEN 3: REVEAL -->
-  <section class="screen hidden" id="revealScreen">
-    <div class="reveal-box">
-      <div class="reveal-tier pixel" id="revealTier">JETSTREAM</div>
-      <div class="reveal-ans" id="revealAns"></div>
-      <div class="reveal-pts" id="revealPts"></div>
-      <button class="btn-krill pixel" style="width:260px;" id="nextBtn">ASCEND ▲</button>
-    </div>
-  </section>
+  <!-- Reveal advance trigger -->
+  <div class="reveal-footer hidden" id="revealFooter">
+    <button class="btn-krill pixel" id="nextBtn">ASCEND ▲</button>
+  </div>
 
-  <!-- SCREEN 4: SUMMARY -->
+  <!-- Summary -->
   <section class="screen hidden" id="summaryScreen">
     <div class="summary-wrap">
       <div class="sum-header">
@@ -398,50 +415,97 @@
         <span class="sum-score" id="sumScore">0</span>
         <span class="sum-alt" id="sumAlt">0ft</span>
       </div>
-      <div class="chart-box">
-        <svg id="bellSvg" viewBox="0 0 600 130" style="width:100%;height:130px;"></svg>
+      <div style="margin:10px 0 14px;">
+        <svg id="bellSvg" viewBox="0 0 600 125" style="width:100%;height:125px;"></svg>
       </div>
-      <div class="hud-label pixel" style="text-align:left;margin-bottom:6px;">FLIGHT LOG · HIGHER = RARER</div>
-      <svg id="logSvg" viewBox="0 0 600 120" style="width:100%;height:120px;"></svg>
+      <div class="hud-label pixel" style="text-align:left;margin-bottom:4px;">FLIGHT LOG · HIGHER = RARER</div>
+      <svg id="logSvg" viewBox="0 0 600 115" style="width:100%;height:115px;"></svg>
       <div class="tiers-table" id="tiersTable"></div>
-      <button class="btn-krill pixel" style="margin-top:18px;" id="replayBtn">▲ FLY AGAIN ▲</button>
+      <button class="btn-krill pixel" style="margin-top:16px;" id="replayBtn">▲ FLY AGAIN ▲</button>
     </div>
   </section>
 
   <script>
     const PROMPTS = [
-      "Name an aircraft manufacturer",
-      "Name a 3-letter IATA airport code",
-      "Name a commercial airline",
-      "Name a twin-engine jet airliner",
-      "Name a flight deck instrument",
-      "Name a European hub airport city",
-      "Name a historic military aircraft"
+      {
+        q: "Name a commercial aircraft manufacturer",
+        ultraCommon: ["boeing", "airbus"],
+        common: ["embraer", "bombardier", "atr", "comac", "cessna", "piper"]
+      },
+      {
+        q: "Name a busy international airport IATA code",
+        ultraCommon: ["jfk", "lax", "lhr", "cdg", "fra", "atl", "dxb", "hnd"],
+        common: ["dub", "ams", "ord", "sin", "mad", "bcn", "sfo", "ist", "yyz", "syd"]
+      },
+      {
+        q: "Name a major passenger airline",
+        ultraCommon: ["delta", "united", "american", "ryanair", "lufthansa", "emirates", "british airways"],
+        common: ["aer lingus", "klm", "air france", "qatar", "qatar airways", "ana", "jal", "singapore airlines", "turkish airlines", "iberia", "finnair"]
+      },
+      {
+        q: "Name a passenger airliner model",
+        ultraCommon: ["737", "a320", "747", "777", "a380", "a321"],
+        common: ["787", "a350", "a220", "767", "757", "e190", "concorde", "crj900"]
+      },
+      {
+        q: "Name a cockpit flight instrument or control",
+        ultraCommon: ["altimeter", "compass", "airspeed", "yoke", "throttle", "rudder"],
+        common: ["attitude indicator", "artificial horizon", "hsi", "vor", "transponder", "flaps", "autopilot", "vario", "variometer"]
+      },
+      {
+        q: "Name an airport hub city in Europe",
+        ultraCommon: ["london", "paris", "frankfurt", "amsterdam", "madrid", "dublin"],
+        common: ["munich", "zurich", "vienna", "copenhagen", "oslo", "stockholm", "helsinki", "lisbon", "rome", "barcelona", "warsaw"]
+      },
+      {
+        q: "Name a famous military aircraft",
+        ultraCommon: ["f-16", "f16", "f-22", "f22", "f-35", "f35", "spitfire", "b-52", "b52"],
+        common: ["sr-71", "sr71", "b-2", "b2", "a-10", "a10", "p-51", "mustang", "eurofighter", "typhoon", "rafale", "c-130", "c130"]
+      }
     ];
 
-    const COMMON = new Set([
-      "boeing","airbus","cessna","jfk","lax","lhr","dub","cdg","fra","ams",
-      "delta","united","ryanair","lufthansa","emirates","737","a320","747",
-      "777","a380","altimeter","compass","london","paris","dublin","spitfire","concorde"
-    ]);
-
     const TIERS = [
-      { min: 0, max: 199, name: "Taxi", desc: "Still rolling on the apron. Plenty of sky above." },
-      { min: 200, max: 349, name: "Cruiser", desc: "Climbing smoothly with the main traffic." },
-      { min: 350, max: 499, name: "Jetstream", desc: "Rare answers. Catching serious tailwinds." },
-      { min: 500, max: 999, name: "Stratosphere", desc: "High-altitude ace. Almost nobody flies here." }
+      { min: 0, max: 180, name: "Taxi", desc: "Staying close to the runway. High-probability picks." },
+      { min: 181, max: 340, name: "Cruiser", desc: "Steady climb with solid mid-pack selections." },
+      { min: 341, max: 500, name: "Jetstream", desc: "Uncommon picks catching strong upper winds." },
+      { min: 501, max: 999, name: "Stratosphere", desc: "Deep-cut aviation knowledge climbing to the top." }
     ];
 
     let idx = 0, score = 0, alt = 0, timeLeft = 25, timerId = null, history = [];
     const $ = id => document.getElementById(id);
 
-    function evaluate(raw) {
-      const clean = raw.trim().toLowerCase();
-      if (!clean) return { pts: 0, ft: 0, tier: "STALL" };
-      if (COMMON.has(clean) || clean.length <= 3) return { pts: 20, ft: 2500, tier: "TAXI" };
-      if (clean.length <= 6) return { pts: 50, ft: 5000, tier: "CRUISER" };
-      if (clean.length <= 9) return { pts: 80, ft: 7500, tier: "JETSTREAM" };
-      return { pts: 100, ft: 9500, tier: "STRATOSPHERE" };
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0) / 4294967295;
+    }
+
+    function scorePromptAnswer(promptObj, raw, timedOut) {
+      if (timedOut) return { pts: 0, ft: 0, tier: "STALL", screenY: 165, tilt: 10 };
+      const clean = raw.trim().toLowerCase().replace(/\s+/g, " ");
+      if (!clean) return { pts: 10, ft: 800, tier: "TAXI", screenY: 145, tilt: 5 };
+
+      const jitter = Math.round((hashString(clean + idx) - 0.5) * 14);
+      let basePts, baseFt, tier, screenY, tilt;
+
+      if (promptObj.ultraCommon.includes(clean)) {
+        basePts = 18; baseFt = 1800; tier = "TAXI"; screenY = 120; tilt = 2;
+      } else if (promptObj.common.includes(clean)) {
+        basePts = 46; baseFt = 4600; tier = "CRUISER"; screenY = 40; tilt = -6;
+      } else if (clean.length <= 4) {
+        basePts = 62; baseFt = 6400; tier = "JETSTREAM"; screenY = -30; tilt = -10;
+      } else if (clean.length <= 9) {
+        basePts = 78; baseFt = 8200; tier = "JETSTREAM"; screenY = -95; tilt = -13;
+      } else {
+        basePts = 94; baseFt = 9800; tier = "STRATOSPHERE"; screenY = -155; tilt = -16;
+      }
+
+      const pts = Math.max(8, Math.min(100, basePts + jitter));
+      const ft = Math.max(500, pts * 105);
+      return { pts, ft, tier, screenY, tilt };
     }
 
     function updateHud() {
@@ -455,10 +519,7 @@
         d.className = "pip" + (i < idx ? " done" : i === idx ? " active" : "");
         pips.appendChild(d);
       }
-      const prog = Math.min(alt / 50000, 1);
-      $("craft").style.setProperty("--y", `${-prog * 180}px`);
-      $("craft").style.setProperty("--tilt", `${(-8 - prog * 14).toFixed(1)}deg`);
-      $("world").classList.toggle("high-alt", alt >= 18000);
+      $("world").classList.toggle("high-alt", alt >= 22000);
     }
 
     function startTimer() {
@@ -477,10 +538,17 @@
 
     function showPrompt() {
       if (idx >= PROMPTS.length) return showSummary();
+      $("bandLayer").classList.add("hidden");
+      $("answerBanner").classList.add("hidden");
+      $("revealFooter").classList.add("hidden");
       $("playScreen").classList.remove("hidden");
-      $("revealScreen").classList.add("hidden");
+
+      $("craft").style.setProperty("--x", "0px");
+      $("craft").style.setProperty("--y", "0px");
+      $("craft").style.setProperty("--tilt", "-8deg");
+
       $("promptMeta").textContent = `PROMPT ${idx + 1} OF ${PROMPTS.length}`;
-      $("promptText").textContent = PROMPTS[idx];
+      $("promptText").textContent = PROMPTS[idx].q;
       $("answerInput").value = "";
       $("answerInput").focus();
       updateHud();
@@ -489,18 +557,37 @@
 
     function submitAnswer(val, timedOut = false) {
       clearInterval(timerId);
-      const res = timedOut ? { pts: 0, ft: 0, tier: "STALL" } : evaluate(val);
+      const res = scorePromptAnswer(PROMPTS[idx], val, timedOut);
       score += res.pts;
       alt += res.ft;
       history.push({ leg: idx + 1, ans: val, ...res });
       updateHud();
 
       $("playScreen").classList.add("hidden");
-      $("revealScreen").classList.remove("hidden");
-      $("revealTier").textContent = res.tier;
-      $("revealAns").textContent = `"${val}"`;
-      $("revealPts").textContent = `+${res.pts} PTS · CLIMB +${res.ft.toLocaleString()}ft`;
+      $("bandLayer").classList.remove("hidden");
+      $("bannerWord").textContent = val;
+      $("bannerMeta").textContent = `${res.tier} · +${res.pts} PTS · +${res.ft.toLocaleString()}ft`;
+
+      // Start banner slightly below center and glide smoothly to its altitude band
+      $("answerBanner").style.setProperty("--bx", "-35px");
+      $("answerBanner").style.setProperty("--by", "70px");
+      $("answerBanner").style.setProperty("--btilt", "-4deg");
+      $("answerBanner").classList.remove("hidden");
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          $("answerBanner").style.setProperty("--bx", "30px");
+          $("answerBanner").style.setProperty("--by", `${res.screenY}px`);
+          $("answerBanner").style.setProperty("--btilt", `${res.tilt}deg`);
+
+          $("craft").style.setProperty("--x", "-90px");
+          $("craft").style.setProperty("--y", `${res.screenY - 12}px`);
+          $("craft").style.setProperty("--tilt", `${res.tilt - 2}deg`);
+        });
+      });
+
       $("nextBtn").textContent = idx + 1 >= PROMPTS.length ? "DEBRIEF ▲" : "ASCEND ▲";
+      $("revealFooter").classList.remove("hidden");
     }
 
     function showSummary() {
@@ -508,44 +595,43 @@
       $("hud").classList.add("hidden");
       $("ruler").classList.add("hidden");
       $("craft").classList.add("hidden");
+      $("bandLayer").classList.add("hidden");
+      $("answerBanner").classList.add("hidden");
+      $("revealFooter").classList.add("hidden");
       $("playScreen").classList.add("hidden");
-      $("revealScreen").classList.add("hidden");
       $("summaryScreen").classList.remove("hidden");
 
       $("sumScore").textContent = score;
       $("sumAlt").textContent = `${alt.toLocaleString()}ft`;
 
-      // Bell curve
-      const maxS = 700;
+      const maxS = 680;
       const mx = 30 + Math.min(score / maxS, 0.96) * 540;
       let pts = [];
       for (let x = 30; x <= 570; x += 8) {
         const nx = (x - 300) / 100;
-        const y = 108 - Math.exp(-0.5 * nx * nx) * 86;
+        const y = 104 - Math.exp(-0.5 * nx * nx) * 82;
         pts.push(`${x},${y.toFixed(1)}`);
       }
       $("bellSvg").innerHTML = `
-        <line x1="30" y1="110" x2="570" y2="110" stroke="#2c4a6b" stroke-width="1" />
-        <polyline fill="rgba(92,225,230,0.16)" stroke="#5ce1e6" stroke-width="2.5" points="30,110 ${pts.join(" ")} 570,110" />
-        <line x1="${mx}" y1="18" x2="${mx}" y2="110" stroke="#ff5c8a" stroke-width="2" />
-        <circle cx="${mx}" cy="64" r="5" fill="#ff5c8a" />
-        <text x="${mx}" y="126" fill="#ff5c8a" font-size="14" font-family="Silkscreen" text-anchor="middle">YOU</text>
+        <line x1="30" y1="106" x2="570" y2="106" stroke="#2c4a6b" stroke-width="1" />
+        <polyline fill="rgba(92,225,230,0.16)" stroke="#5ce1e6" stroke-width="2.5" points="30,106 ${pts.join(" ")} 570,106" />
+        <line x1="${mx}" y1="18" x2="${mx}" y2="106" stroke="#ff5c8a" stroke-width="2" />
+        <circle cx="${mx}" cy="62" r="5" fill="#ff5c8a" />
+        <text x="${mx}" y="121" fill="#ff5c8a" font-size="13" font-family="Silkscreen" text-anchor="middle">YOU</text>
       `;
 
-      // Flight Log vertical dots
       let logHtml = "";
       history.forEach((h, i) => {
         const x = 60 + i * 80;
-        const y = 102 - (h.pts / 100) * 82;
+        const y = 96 - (h.pts / 100) * 76;
         logHtml += `
-          <line x1="${x}" y1="102" x2="${x}" y2="${y}" stroke="#2c4a6b" stroke-width="2" />
+          <line x1="${x}" y1="96" x2="${x}" y2="${y}" stroke="#2c4a6b" stroke-width="2" />
           <circle cx="${x}" cy="${y}" r="6" fill="#5ce1e6" />
-          <text x="${x}" y="116" fill="#7ea0c2" font-size="13" font-family="VT323" text-anchor="middle">${h.leg}</text>
+          <text x="${x}" y="111" fill="#7ea0c2" font-size="13" font-family="VT323" text-anchor="middle">${h.leg}</text>
         `;
       });
       $("logSvg").innerHTML = logHtml;
 
-      // Tiers table
       $("tiersTable").innerHTML = TIERS.map(t => {
         const active = score >= t.min && score <= t.max ? "active" : "";
         return `<div class="tier-row ${active}"><span>${t.min}-${t.max === 999 ? 'MAX' : t.max}</span><span>${t.name}. ${t.desc}</span></div>`;
